@@ -146,7 +146,7 @@ body.nonav #timer{bottom:calc(14px + env(safe-area-inset-bottom))}
 .stat3>div{padding:12px 4px;border-left:1px solid var(--line)}.stat3>div:first-child{border-left:0}
 .stat3 b{display:block;font:700 30px/1 var(--hf)}.stat3 span{font-size:12px;color:var(--mute)}
 .mm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:center;margin-top:12px}
-.body{height:320px}
+.bodymap{height:320px}
 .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .mgrid div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-size:13px}
 .mgrid b{display:block;font:700 16px var(--hf)}
@@ -645,7 +645,7 @@ function vInsights(){const r=D.rank;let h=`<header class="top"><span class="sp">
  const col=m=>D.mxp[m]>0?D.mr[m].color:'rgba(255,255,255,.12)';const strong=MUSCLES.reduce((a,m)=>D.mxp[m]>D.mxp[a]?m:a,MUSCLES[0]);
  const tl=Object.keys(D.byEx).map(id=>({id,b:bestOf(id)})).filter(x=>x.b&&S.ex[x.id]&&(S.ex[x.id].m||[])[0]===strong).sort((a,b)=>b.b.e1-a.b.e1).slice(0,3);
  h+=`<div class="card"><h3>Your muscle map</h3><div class="seg"><button class="${U.side==='front'?'on':''}" data-a="side" data-s="front">Front</button><button class="${U.side==='back'?'on':''}" data-a="side" data-s="back">Back</button></div>
- <div class="mm"><div class="body">${bodySVG(U.side,col)}</div><div>${D.mxp[strong]>0?`<div class="lbl acc">Strongest</div><div class="h2">${strong}</div><div style="display:flex;align-items:center;gap:8px">${badge(D.mr[strong],44)}<b style="color:${D.mr[strong].color}">${D.mr[strong].name}</b></div>${tl.length?`<div class="lbl" style="margin-top:12px">Top lifts</div>${tl.map((x,i)=>`<div class="small" style="margin-top:6px"><b>${i+1}. ${esc(S.ex[x.id].name)}</b><br><span class="mute">${fw(Math.round(x.b.e1))} lb est. 1RM</span></div>`).join('')}`:''}`:'<p class="mute small">Log workouts and your muscles light up by rank.</p>'}</div></div>
+ <div class="mm"><div class="bodymap">${bodySVG(U.side,col)}</div><div>${D.mxp[strong]>0?`<div class="lbl acc">Strongest</div><div class="h2">${strong}</div><div style="display:flex;align-items:center;gap:8px">${badge(D.mr[strong],44)}<b style="color:${D.mr[strong].color}">${D.mr[strong].name}</b></div>${tl.length?`<div class="lbl" style="margin-top:12px">Top lifts</div>${tl.map((x,i)=>`<div class="small" style="margin-top:6px"><b>${i+1}. ${esc(S.ex[x.id].name)}</b><br><span class="mute">${fw(Math.round(x.b.e1))} lb est. 1RM</span></div>`).join('')}`:''}`:'<p class="mute small">Log workouts and your muscles light up by rank.</p>'}</div></div>
  <div class="mgrid">${MUSCLES.map(m=>`<div><b style="color:${D.mxp[m]>0?D.mr[m].color:'var(--dim)'}">${D.mxp[m]>0?esc(D.mr[m].name):'—'}</b>${m}</div>`).join('')}</div></div>`;
  const gains=Object.keys(D.byEx).filter(id=>S.ex[id]).map(id=>{const a=D.byEx[id].filter(e=>D.st[e.id].n);if(a.length<2)return null;const f=D.st[a[0].id].maxW,b=bestOf(id);return{id,gain:b.maxW-f,f,b:b.maxW,from:a[0].date}}).filter(Boolean).sort((a,b)=>b.gain-a.gain);
  if(gains.length){const sel=gains.find(g=>g.id===U.lift)||gains[0];const shown=U.allLifts?gains:gains.slice(0,3);
