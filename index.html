@@ -118,7 +118,9 @@ select.tx{appearance:none;-webkit-appearance:none;background-image:linear-gradie
 #nav button{width:58px;height:58px;border-radius:50%;border:0;background:none;color:var(--mute);display:grid;place-items:center}
 #nav button.on{background:var(--acc);color:#141414;box-shadow:0 8px 24px -4px color-mix(in srgb,var(--acc) 70%,transparent)}
 #timer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:25;width:min(520px,calc(100% - 28px))}
+body.nonav #nav,body.sheetopen #nav{display:none}
 body.nonav #timer{bottom:calc(14px + env(safe-area-inset-bottom))}
+body.nonav #app{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .tp{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid color-mix(in srgb,var(--acc) 50%,transparent);border-radius:20px;padding:8px 8px 8px 14px;box-shadow:0 12px 30px rgba(0,0,0,.5);position:relative;overflow:hidden}
 .tp b{font:700 30px var(--hf);min-width:64px}.tp .sp{flex:1;font-size:13px;color:var(--mute)}
 .tp .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--acc)}
@@ -443,7 +445,7 @@ function render(){if(dirty)derive();applyTheme();const top=U.stack[U.stack.lengt
  const key=curKey(),same=key===lastKey,y=window.scrollY;
  $('#app').innerHTML=h;
  $('#nav').innerHTML=[['home','home','Home'],['exercises','dumb','Exercises'],['insights','chart','Insights'],['trophies','trophy','Trophies and PRs'],['account','user','Account']].map(([t,i,l])=>`<button class="${!top&&U.tab===t?'on':''}" data-a="tab" data-t="${t}" aria-label="${l}">${ic(i,24)}</button>`).join('');
- const nonav=top&&top.v==='session';document.body.classList.toggle('nonav',!!nonav);$('#nav').style.display=nonav?'none':'';
+ document.body.classList.toggle('nonav',!!top);
  if(same)window.scrollTo(0,y);else{window.scrollTo(0,U.sc[key]||0);lastKey=key}
  requestAnimationFrame(drawCharts);drawTimer()}
 function renderSoon(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){needR=true;return}render();if(layerFn)renderLayer()}
@@ -452,8 +454,8 @@ const go=v=>{U.sc[curKey()]=window.scrollY;U.stack.push(v);delete U.sc[curKey()]
 const back=()=>{U.stack.pop();render()};
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
 function sheet(fn){layerFn=typeof fn==='function'?fn:()=>fn;renderLayer()}
-function renderLayer(){if(!layerFn){$('#layer').innerHTML='';return}$('#layer').innerHTML=`<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true"><div class="hd"></div>${layerFn()}</div></div>`}
-function closeSheet(){layerFn=null;$('#layer').innerHTML=''}
+function renderLayer(){document.body.classList.toggle('sheetopen',!!layerFn);if(!layerFn){$('#layer').innerHTML='';return}$('#layer').innerHTML=`<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true"><div class="hd"></div>${layerFn()}</div></div>`}
+function closeSheet(){layerFn=null;$('#layer').innerHTML='';document.body.classList.remove('sheetopen')}
 function confirmS(title,msg,label,fn,danger){sheet(`<h2>${esc(title)}</h2><p class="mute" style="text-align:center">${esc(msg)}</p><div class="row2"><button class="btn" data-a="close">Cancel</button><button class="btn ${danger?'danger':'pri'}" data-a="confirmOk">${esc(label)}</button></div>`);CONF=fn}
 let CONF=null;
 const val=id=>{const e=document.getElementById(id);return e?e.value:''};
