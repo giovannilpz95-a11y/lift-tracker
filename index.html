@@ -922,6 +922,6 @@ document.addEventListener('change',e=>{const t=e.target.closest('[data-c]');if(t
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layerFn)closeSheet()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){drawTimer();flush()}});
 render();connect();
-if(GH){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if(GH){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{})}).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}
 }
 </script></body></html>
